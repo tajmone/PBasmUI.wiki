@@ -1,0 +1,1 @@
+PBasmUI was written by Horst Schaeffer: http://horstmuc.de/pb.htm
