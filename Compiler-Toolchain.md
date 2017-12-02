@@ -9,7 +9,7 @@ A review of PureBASIC compiler's toolchain and the third party tools involved.
 <!-- MarkdownTOC autolink="true" bracket="round" autoanchor="false" lowercase="true" lowercase_only_ascii="true" uri_encoding="true" depth="3" -->
 
 - [Binary Tools](#binary-tools)
-    - [FAsm](#fasm)
+    - [FAsm \(Flat Assembler\)](#fasm-flat-assembler)
     - [polib \(Pelles Library Manager\)](#polib-pelles-library-manager)
     - [polink \(Pelles Linker\)](#polink-pelles-linker)
     - [porc \(Pelles Resource Compiler\)](#porc-pelles-resource-compiler)
@@ -33,7 +33,7 @@ The PureBASIC compiler for Windows relies on the following tools, residing the "
 - `polink.exe` — Pelles Linker v5.00.1
 - `porc.exe` — Pelles Resource Compiler v7.00.0
 
-## FAsm
+## FAsm (Flat Assembler)
 
 ```
 C:\Program Files\PureBasic\Compilers>fasm.exe
