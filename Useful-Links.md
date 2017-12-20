@@ -75,7 +75,7 @@ Built and maintained by Pelle Orinius:
 
 [PureBASIC History]: https://www.purebasic.com/documentation/mainguide/history.html "PureBASIC changelog"
 
-[Using the command line compiler]: http://www.purebasic.com/documentation/reference/cli_compiler.html
+[Using the command line compiler]: http://www.purebasic.com/documentation/reference/cli_compiler.html "PureBASIC online documentation: Using the command line compiler"
 
 [Compiling your programs]: http://www.purebasic.com/documentation/reference/ide_compiler.html
 
