@@ -1,6 +1,23 @@
     PureBASIC v5.61
 
-Quick references to using the PureBASIC compiler via command line.
+Quick references to using the PureBASIC compiler for Windows via command line.
+
+
+-----
+
+**Table of Contents**
+
+<!-- MarkdownTOC autolink="true" bracket="round" autoanchor="false" lowercase="true" lowercase_only_ascii="true" uri_encoding="true" depth="3" -->
+
+- [PBCompiler Help](#pbcompiler-help)
+- [Compiler Options](#compiler-options)
+    - [/REASM](#reasm)
+- [External Links](#external-links)
+
+<!-- /MarkdownTOC -->
+
+-----
+
 
 # PBCompiler Help
 
@@ -47,6 +64,31 @@ Command switches:
 /VERSION: Display the version of the compiler
 ```
 
+# Compiler Options
+
+Some notes on PBCompiler command line usage.
+
+## /REASM
+
+The `/REASM` option will re-assemble a "`PureBasic.asm`" source file into a binary executable file. If no output file is specified via "`/EXE <filename>.exe`" option, it will default to "`PureBasic.exe`" and also launch the executable after re-assembling it (with the `/EXE` option the compiled binary is not launched).
+
+The compiler's behavior for this option is unusual, and a few warning notes are worth mentioning: 
+
+1. Even though this option only re-aseembles a source file named "`PureBasic.asm`", a valid source file needs to be passed as parameter at compiler invocation — but this file will be ignored. If no source filename is specified at comipler invocation, or if a non-existing file is specified, pbcompiler will raise a "_source file not found" error_", even if the "`PureBasic.asm`" file exists in the working directory.
+
+2. After having checked that a valide source file was passed, the `/REASM` option will then ignore the source file and check if the "`PureBasic.asm`" source file is found in the working directory, and then either proceed to reasemble it into an executable or raise a "_The file 'PureBasic.asm' isn't found or can't be opened !_" error.
+
+3. This option will always produce a compiled executable; there seems to be no way to avoid this. Using the `/CHECK` option together with `/REASM` will prevent the creation of the asm file too (probably the `/CHECK` option has the precedence over `/REASM`).
+
+In other words, the correct/safe way to use this options is:
+
+    PBCompiler.exe PureBasic.asm /REASM
+
+... followed by any further options you might need (but not `/CHECK`).
+
+These issues are covered in more detail in [post #69809][PBF 69809] on PureBASIC's forum.
+
+
 # External Links
 
 [PureBASIC Documentation:]
@@ -61,10 +103,4 @@ Command switches:
 
 [Using the command line compiler]: http://www.purebasic.com/documentation/reference/cli_compiler.html
 
-
-
-
-
-
-
-
+[PBF 69809]: http://www.purebasic.fr/english/viewtopic.php?f=3&t=69809 "PB Forum post #69809: compiler /REASM and /COMMENTED enhancements"

@@ -1,11 +1,10 @@
 
+Useful links relating to PBasmUI development.
+
 
 -----
 
 **Table of Contents**
-
-
-Useful links relating to PBasmUI development.
 
 <!-- MarkdownTOC autolink="true" bracket="round" autoanchor="false" lowercase="true" lowercase_only_ascii="true" uri_encoding="true" depth="3" -->
 
@@ -26,10 +25,14 @@ Useful links relating to PBasmUI development.
 
 # PureBASIC Documentation
 
+Online documentation of latest version of PureBASIC (same contents as `PureBasic.chm` help file):
+
 - [Documentation Index]
+- [PureBASIC History]
 - [Compiling your programs]
 - [Using the command line compiler]
 - [Using external tools]
+
 
 # Flat Assembler
 
@@ -69,6 +72,8 @@ Built and maintained by Pelle Orinius:
 [EnvarList]: http://horstmuc.de/wminis.htm#envarlist  "Visit EnvarList"
 
 [Documentation Index]: http://www.purebasic.com/documentation/index.html "PureBASIC online documentaion index"
+
+[PureBASIC History]: https://www.purebasic.com/documentation/mainguide/history.html "PureBASIC changelog"
 
 [Using the command line compiler]: http://www.purebasic.com/documentation/reference/cli_compiler.html
 
