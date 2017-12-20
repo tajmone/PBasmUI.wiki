@@ -12,6 +12,7 @@ Quick references to using the PureBASIC compiler for Windows via command line.
 - [PBCompiler Help](#pbcompiler-help)
 - [Compiler Options](#compiler-options)
     - [/REASM](#reasm)
+    - [/UNICODE](#unicode)
 - [External Links](#external-links)
 
 <!-- /MarkdownTOC -->
@@ -88,6 +89,13 @@ In other words, the correct/safe way to use this options is:
 
 These issues are covered in more detail in [post #69809][PBF 69809] on PureBASIC's forum.
 
+## /UNICODE
+
+Since PureBASIC v5.50 support for Ascii compilation has been dropped, and Unicode is the only suported format. Previous versions of PureBASIC would default to Ascii compilation, and the `/UNICODE` switch had to be used to create unicode binaries (in the IDE, this option was referred to as "Unicode executable").
+
+With PBcompilers >= 5.50, the `/UNICODE` switch is simply ingored, but doesn't raise any error (most likely it was kept for backward compatibility with scripted automation or third party tools).
+
+For more information on the end of support for Ascii compilation, see PB Forum posts [#60214][PBF 60214] and [#65868][PBF 65868].
 
 # External Links
 
@@ -98,9 +106,11 @@ These issues are covered in more detail in [post #69809][PBF 69809] on PureBASIC
 
 
 
-
 [PureBASIC Documentation:]: http://www.purebasic.com/documentation/index.html "PureBASIC online documentaion index"
 
 [Using the command line compiler]: http://www.purebasic.com/documentation/reference/cli_compiler.html
 
 [PBF 69809]: http://www.purebasic.fr/english/viewtopic.php?f=3&t=69809 "PB Forum post #69809: compiler /REASM and /COMMENTED enhancements"
+
+[PBF 60214]: http://www.purebasic.fr/english/viewtopic.php?f=14&t=60214 "PB Forum post #60214: Support for Ascii compilation ends after the next LTS cycle"
+[PBF 65868]: http://www.purebasic.fr/english/viewtopic.php?f=14&t=65868 "PB Forum post #60214: PureBasic 5.50 final is out !"
