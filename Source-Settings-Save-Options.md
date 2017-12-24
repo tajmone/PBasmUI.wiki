@@ -40,7 +40,9 @@ For the sake of brevity, in these pages we'll refer to them as "_cfg-modes_" (co
 
 # The Three Cfg-Modes
 
-All three cfg-modes use the same `Key = Value` approach, they just differ in the way they store them.
+All three cfg-modes use the same `Key = Value` approach, they just differ in the way they store them. For detailed references on how the settings shown in the IDE are mapped to file, see the dedicated Wiki page:
+
+- [Compiler Options Mapping]
 
 The _file-cfg_ and _folder-cfg_ modes create PureBASIC preference files, and they can be read using the [Preference] library. Prefrences files are like a Windows [INI file].
 
@@ -124,5 +126,7 @@ Here is an example of a "`project.cfg`" storing the configuration of two source 
 [Wikipedia:]: https://en.wikipedia.org/ "Wikipedia Homepage"
 
 [INI file]: https://en.wikipedia.org/wiki/INI_file "INI file page at Wikipedia"
+
+[Compiler Options Mapping]: ./Compiler-Options-Mapping "Wiki Page: Compiler Options Mapping"
 
 [IDE SaveSettingsTo]: ./IDE561_Prefs_SaveSettingsTo.png "PureBASIC IDE v5.61: Preferences » Editor » Save Settings to"
