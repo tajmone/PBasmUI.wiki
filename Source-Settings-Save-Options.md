@@ -1,0 +1,128 @@
+    PureBASIC v5.61
+
+A close look at the different ways the PureBASIC IDE can save source file configurations.
+
+-----
+
+**Table of Contents**
+
+<!-- MarkdownTOC autolink="true" bracket="round" autoanchor="false" lowercase="true" lowercase_only_ascii="true" uri_encoding="true" depth="3" -->
+
+- [IDE Settings](#ide-settings)
+- [The Three Cfg-Modes](#the-three-cfg-modes)
+    - [Source-Cfg Mode](#source-cfg-mode)
+    - [File-Cfg Mode](#file-cfg-mode)
+    - [Folder-Cfg Mode](#folder-cfg-mode)
+- [External Links](#external-links)
+
+<!-- /MarkdownTOC -->
+
+-----
+
+# IDE Settings
+
+In "__Preferences » Editor »  Save Settings to:__" you can specify where the IDE should save and load the compiler options of a source file.
+
+![PureBASIC IDE Editor Preferences][IDE SaveSettingsTo]
+
+There are four options available, with three different ways to handle how compiler options are saved/loaded:
+
+- __The end of the Source file__ — settings are saved as a comments block at the end of each source file. 
+- __The file &lt;filename&gt;.pb.cfg__ — for each source file, a corresponding `<filename>.pb.cfg` file is created. The file is a PureBASIC preference file.
+- __A common file project.cfg for every directory__ — a single `project.cfg` preference file is created within a folder, the settings of each source file are grouped in a Preference Group named as the source file.
+- __Dont' save anything__
+
+For the sake of brevity, in these pages we'll refer to them as "_cfg-modes_" (configuration modes):
+
+- _source-cfg_ mode
+- _file-cfg_ mode
+- _folder-cfg_ mode
+
+# The Three Cfg-Modes
+
+All three cfg-modes use the same `Key = Value` approach, they just differ in the way they store them.
+
+The _file-cfg_ and _folder-cfg_ modes create PureBASIC preference files, and they can be read using the [Preference] library. Prefrences files are like a Windows [INI file].
+
+The _source-cfg_ mode stores the key-value pairs as commented lines within the source file. A custom approach is required to read preferences stored in this mode, as the [Preference] library can't read comments.
+
+## Source-Cfg Mode
+
+Settings saved in this mode are gathered in a single comments block at the end of the source file. The PureBASIC IDE hides them from view in the editor, so you'll need to open the source file with another plain text editor in order to view them.
+
+A settings comments-block looks like this:
+
+```purebasic
+End ; <= Last line of code
+; IDE Options = PureBasic 5.61 (Windows - x64)
+; CursorPosition = 2
+; EnableAsm
+; EnableXP
+```
+
+> __TIP__ — A quick way to check if a source file contains settings at its end is to look for the `IDE Options` key, which is always present in any type of saved settings. This key-value pair indicates the PB IDE version used to edit the source file.
+
+## File-Cfg Mode
+
+A "`<filename>.pb.cfg`" file is just a preference file, like those managed by the PureBASIC's [Preference] library. Since in this mode each configuration file is associated to a single source file, no Preference Groups are used.
+
+For source files with extensions "`*.pbi`" and "`*.pbf`" (ie: include- and form-files) the corresponding configuration files will be "`<filename>.pbi.cfg`" and "`<filename>.pbf.cfg`", respectively.
+
+The contents of a `*.pb.cfg` file looks like this:
+
+```ini
+IDE Options = PureBasic 5.61 (Windows - x64)
+CursorPosition = 2
+EnableAsm
+EnableXP
+```
+
+## Folder-Cfg Mode
+
+The "`project.cfg`" is just a preference file, like the "`<filename>.pb.cfg`" of the file-cfg mode, except that it contains the settings of multiple source files. Each source file's settings are grouped in a Preference Group (aka _section_, in [INI file] terminology) named as the source file.
+
+When parsing a "`project.cfg`" file, the [`PreferenceGroup(filename$)`][PreferenceGroup()] command allows to select the settings of the desired source file.
+
+Here is an example of a "`project.cfg`" storing the configuration of two source files ("`helloworld.pb`" and "`fibonacci example.pb`"):
+
+```ini
+
+[helloworld.pb]
+  IDE Options = PureBasic 5.61 (Windows - x64)
+  CursorPosition = 2
+  EnableXP
+  EnableUser
+  UseIcon = pb5.ico
+[fibonacci example.pb]
+  IDE Options = PureBasic 5.61 (Windows - x64)
+  ExecutableFormat = Console
+  CursorPosition = 1
+  Compiler = PureBasic 5.61 (Windows - x86)
+```
+
+
+
+# External Links
+
+[PureBASIC Documentation:]
+
+- [Customizing the IDE]
+- [Preference]
+
+[Wikipedia:]
+
+- [INI file]
+
+[PureBASIC Documentation:]: http://www.purebasic.com/documentation/index.html "PureBASIC online documentaion index"
+
+[Customizing the IDE]: http://www.purebasic.com/documentation/reference/ide_preferences.html
+
+[Preference]: http://www.purebasic.com/documentation/preference/index.html "PureBASIC Preference library and file format documentaion"
+
+[PreferenceGroup()]: http://www.purebasic.com/documentation/preference/preferencegroup.html "PureBASIC Preference library documentation: PreferenceGroup() command"
+
+[Wikipedia:]: https://en.wikipedia.org/ "Wikipedia Homepage"
+
+[INI file]: https://en.wikipedia.org/wiki/INI_file "INI file page at Wikipedia"
+
+[IDE SaveSettingsTo]: ./IDE561_Prefs_SaveSettingsTo.png "PureBASIC IDE v5.61: Preferences » Editor » Save Settings to"
