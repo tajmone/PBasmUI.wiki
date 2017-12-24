@@ -52,7 +52,7 @@ Settings saved in this mode are gathered in a single comments block at the end o
 
 A settings comments-block looks like this:
 
-```purebasic
+``` PureBasic
 End ; <= Last line of code
 ; IDE Options = PureBasic 5.61 (Windows - x64)
 ; CursorPosition = 2
@@ -70,7 +70,7 @@ For source files with extensions "`*.pbi`" and "`*.pbf`" (ie: include- and form-
 
 The contents of a `*.pb.cfg` file looks like this:
 
-```ini
+``` INI
 IDE Options = PureBasic 5.61 (Windows - x64)
 CursorPosition = 2
 EnableAsm
@@ -85,7 +85,7 @@ When parsing a "`project.cfg`" file, the [`PreferenceGroup(filename$)`][Preferen
 
 Here is an example of a "`project.cfg`" storing the configuration of two source files ("`helloworld.pb`" and "`fibonacci example.pb`"):
 
-```ini
+``` INI
 
 [helloworld.pb]
   IDE Options = PureBasic 5.61 (Windows - x64)
