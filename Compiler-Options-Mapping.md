@@ -136,7 +136,45 @@ In the `#EnvVar_Constant` from the above example, `$USERNAME` in `"Username is $
 
 ## 4. Version Information Options
 
+For the sake of clarity, here is a vertically-stretched composite screenshot of the "__Version Info__" tab in order to show all it's fields at once (in the IDE you'll have to scroll down to see all fields):
+
 ![PureBASIC IDE Version Information Options][IDE CompTab 4]
+
+For more information on how to compile these fields, see:
+
+- [MSDN Library: VERSIONINFO resource][MSDN VERSIONINFO]
+- [PBForum Thread #35310][PBF #35310] — user __@helpy__ shows how to capture the temporary "`PB_Resources.rc`" file created by PB IDE in `%TMP%` folder.
+
+The settings of the above IDE screenshot translate to the following settings in the configuration file:
+
+
+``` INI
+  IncludeVersionInfo
+  VersionField0 = 1.2.3.4
+  VersionField1 = 1.2.3.4
+  VersionField2 = My Company
+  VersionField3 = My Super Product
+  VersionField4 = v1
+  VersionField5 = v1.0.1
+  VersionField6 = Super Product EXE
+  VersionField7 = SuperProduct
+  VersionField8 = SuperProduct.exe
+  VersionField9 = (c) Tristano Ajmone
+  VersionField10 = Trademark
+  VersionField11 = Developers Test Pre-Release
+  VersionField12 = Test all Bug Fixes before release
+  VersionField13 = mymail@super.com
+  VersionField14 = http://www.super-product.com
+  VersionField15 = VOS_NT_WINDOWS32
+  VersionField16 = VFT_APP
+  VersionField17 = 0809 English (United Kingdom)
+  VersionField18 = CustomField1
+  VersionField19 = CustomField2
+  VersionField20 = CustomField3
+  VersionField21 = Custom field 1 value
+  VersionField22 = Custom field 2 value
+  VersionField23 = Custom field 3 value
+```
 
 _... to be continued ..._
 
@@ -172,3 +210,6 @@ _... to be continued ..._
 [IDE CompTab 4]: ./IDE561_CompilerTab4_VersionInfo.png "PureBASIC IDE v5.61: Version Information Options"
 [IDE CompTab 5]: ./IDE561_CompilerTab5_Resources.png "PureBASIC IDE v5.61: Compiler Resources Options"
 
+[MSDN VERSIONINFO]: https://msdn.microsoft.com/en-us/library/windows/desktop/aa381058(v=vs.85).aspx "MSDN Library: VERSIONINFO resource"
+
+[PBF #35310]: http://www.purebasic.fr/english/viewtopic.php?p=353104#p353104 "PB Forum: How to add version info resource from commandline?"
