@@ -40,7 +40,22 @@ Regardless of where the settings are stored, the keys/values used for mapping th
 
 The __Compiler Options__ dialog can be accessed from PureBASIC IDE's menu "__Compiler » Compiler Options...__". The dialog has 5 tabs, and we'll examine how the options of each tab are mapped to file settings.
 
-> __NOTE__ — The following screenshots and settings apply to non-project files only. Project source files will show a slightly different __Compiler Options__ dialog.
+![PureBASIC IDE Compiler Options][IDE Comp]
+
+> __NOTE__ — The following screenshots and settings refer to non-project files. Project source files will show a slightly different __Compiler Options__ dialog.
+
+For example, the __Compiler Options__ dialog for a project file will show some settings not available for non-project files:
+
+![PureBASIC IDE Compiler Options for project-file][IDE CompProj]
+
+... namely: "__Input source file:__" and "__Output executable:__" settings are only available for project files, whereas non-project files will display the "__Main source file:__" setting instead.
+
+From [PureBASIC Documentation][Compiling your programs]:
+
+> The right side of the compiler options is almost the same as in the non-project mode and reflects the settings for the compile target that is currently selected on the left. The only difference are the "Input source file" and "Output executable" fields on the first tab. These fields have to be specified for all compile targets. Other than that, the compiler options are identical to the options described above. 
+> 
+> In project mode, the information about the compile target is stored in the project file and not in the individual source files. Information that belongs to the file (such as the folding state) are still saved for the individual source files in the location specified by the Preferences.
+
 
 For more details on the various compiler options, see:
 
@@ -48,34 +63,34 @@ For more details on the various compiler options, see:
 
 ## 1. Compiler Options
 
-![PureBASIC IDE Compiler Options][IDE Comp 1]
+![PureBASIC IDE Compiler Options][IDE CompTab 1]
 
 _... to be continued ..._
 
 ## 2. Compile/Run Options
 
-![PureBASIC IDE Compile/Run Options][IDE Comp 2]
+![PureBASIC IDE Compile/Run Options][IDE CompTab 2]
 
 _... to be continued ..._
 
 
 ## 3. Compiler Constants Options
 
-![PureBASIC IDE Compiler Constants Options][IDE Comp 3]
+![PureBASIC IDE Compiler Constants Options][IDE CompTab 3]
 
 _... to be continued ..._
 
 
 ## 4. Version Information Options
 
-![PureBASIC IDE Version Information Options][IDE Comp 4]
+![PureBASIC IDE Version Information Options][IDE CompTab 4]
 
 _... to be continued ..._
 
 
 ## 5. Compiler Resources Options
 
-![PureBASIC IDE Compiler Resources Options][IDE Comp 5]
+![PureBASIC IDE Compiler Resources Options][IDE CompTab 5]
 
 _... to be continued ..._
 
@@ -95,9 +110,12 @@ _... to be continued ..._
 
 [Source Settings Save Options]: ./Source-Settings-Save-Options "Wiki Page: Source Settings Save Options"
 
-[IDE Comp 1]: ./IDE561_Compiler1_CompilerOptions.png "PureBASIC IDE v5.61: Compiler Options"
-[IDE Comp 2]: ./IDE561_Compiler2_CompileRun.png "PureBASIC IDE v5.61: Compile/Run Option"
-[IDE Comp 3]: ./IDE561_Compiler3_Constants.png "PureBASIC IDE v5.61: Constants Options"
-[IDE Comp 4]: ./IDE561_Compiler4_VersionInfo.png "PureBASIC IDE v5.61: Version Information Options"
-[IDE Comp 5]: ./IDE561_Compiler5_Resources.png "PureBASIC IDE v5.61: Compiler Resources Options"
+[IDE Comp]: ./IDE561_CompilerOptions.png "PureBASIC IDE v5.61: Compiler Options for non-Project File"
+[IDE CompProj]: ./IDE561_CompilerOptionsProj.png "PureBASIC IDE v5.61: Compiler Options for Project File"
+
+[IDE CompTab 1]: ./IDE561_CompilerTab1_CompilerOptions.png "PureBASIC IDE v5.61: Compiler Options"
+[IDE CompTab 2]: ./IDE561_CompilerTab2_CompileRun.png "PureBASIC IDE v5.61: Compile/Run Option"
+[IDE CompTab 3]: ./IDE561_CompilerTab3_Constants.png "PureBASIC IDE v5.61: Constants Options"
+[IDE CompTab 4]: ./IDE561_CompilerTab4_VersionInfo.png "PureBASIC IDE v5.61: Version Information Options"
+[IDE CompTab 5]: ./IDE561_CompilerTab5_Resources.png "PureBASIC IDE v5.61: Compiler Resources Options"
 
