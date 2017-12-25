@@ -66,7 +66,7 @@ Here is what the "`PB_Resources.rc`" created for the settings of the above scree
 
 1 VERSIONINFO
 FILEVERSION 1,2,3,4
-PRODUCTVERSION 1,2,3,4
+PRODUCTVERSION 4,3,2,1
 FILEOS VOS_NT_WINDOWS32
 FILETYPE VFT_APP
 {

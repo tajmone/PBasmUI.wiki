@@ -151,7 +151,7 @@ The settings of the above IDE screenshot translate to the following settings in 
 ``` INI
   IncludeVersionInfo
   VersionField0 = 1.2.3.4
-  VersionField1 = 1.2.3.4
+  VersionField1 = 4.3.2.1
   VersionField2 = My Company
   VersionField3 = My Super Product
   VersionField4 = v1
@@ -175,6 +175,34 @@ The settings of the above IDE screenshot translate to the following settings in 
   VersionField22 = Custom field 2 value
   VersionField23 = Custom field 3 value
 ```
+
+As the above example shows, all fields are sequentially mapped to `VersionField[n]`, where `n` is a number ranging from 0 to 23; the fields numbering doesn't always mirror their appearance order in the user interface (only the first 15 do). Unused/empty fields will be omitted from the configuration.
+
+The following table show how the Version fields in the IDE are mapped to saved-settings keys:
+
+|                      VERSION FIELD                       | SETTINGS KEY                                    |
+|----------------------------------------------------------|-------------------------------------|
+| __File Version (&#1495;,&#1495;,&#1495;,&#1495;)\*:__    | `VersionField0`                     |
+| __Product Version (&#1495;,&#1495;,&#1495;,&#1495;)\*:__ | `VersionField1`                     |
+| __Company Name\*:__                                      | `VersionField2`                     |
+| __Product Name\*:__                                      | `VersionField3`                     |
+| __Product Version\*:__                                   | `VersionField4`                     |
+| __File Version\*:__                                      | `VersionField5`                     |
+| __File Description\*:__                                  | `VersionField6`                     |
+| __Internal Name\*:__                                     | `VersionField7`                     |
+| __Original File Name\*:__                                | `VersionField8`                     |
+| __Legal Copyright:__                                     | `VersionField9`                     |
+| __Legal Trademarks:__                                    | `VersionField10`                    |
+| __Private Build:__                                       | `VersionField11`                    |
+| __Special Build:__                                       | `VersionField12`                    |
+| __Email:__                                               | `VersionField13`                    |
+| __Website:__                                             | `VersionField14`                    |
+| __Custom Field 1__ (Key & Val)                           | `VersionField18` & `VersionField21` |
+| __Custom Field 2__ (Key & Val)                           | `VersionField19` & `VersionField22` |
+| __Custom Field 3__ (Key & Val)                           | `VersionField20` & `VersionField23` |
+| __File OS:__                                             | `VersionField15`                    |
+| __File Type:__                                           | `VersionField16`                    |
+| __Language:__                                            | `VersionField17`                    |
 
 _... to be continued ..._
 
