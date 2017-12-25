@@ -67,7 +67,7 @@ The user configuration for "__Editor » Save Settings to:__" can be easily retri
 
 Here is an example on how an external tool can retrive the settings (must be compiled to binary and launched as an external tool from the IDE, otherwise the `PB_TOOL_Preferences` env var won't be available):
 
-``` purebasic
+```PureBasic
 ; PureBASIC 5.61 | by Tristano Ajmone | Public Domain
 ; ==============================================================================
 ;                  Read IDE Preferences for "SaveSettingsMode"                  
