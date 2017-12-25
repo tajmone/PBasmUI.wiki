@@ -148,7 +148,7 @@ Misc. Articles:
 [PBF #46332 helpy]: http://www.purebasic.fr/english/viewtopic.php?p=353104#p353104 "User helpy explains how to locate the temporary resource file created by PB IDE for handling Version Information"
 [PBF #69818]:http://www.purebasic.fr/english/viewtopic.php?f=13&t=69818  "Understanding PB Compiler Toolchain"
 
-[Mapping VerInfo]: ./Compiler-Options-Mapping#4-version-information-options"Wiki Page: Compiler Options Mapping » Version Information Options"
+[Mapping VerInfo]: ./Compiler-Options-Mapping#4-version-information-options "Wiki Page: Compiler Options Mapping » Version Information Options"
 
 
 [IDE CompTab 4]: ./IDE561_CompilerTab4_VersionInfo.png "PureBASIC IDE v5.61: Version Information Options"
