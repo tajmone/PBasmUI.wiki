@@ -9,6 +9,8 @@ A close look at the different ways the PureBASIC IDE can save source file config
 <!-- MarkdownTOC autolink="true" bracket="round" autoanchor="false" lowercase="true" lowercase_only_ascii="true" uri_encoding="true" depth="3" -->
 
 - [IDE Settings](#ide-settings)
+    - [Retriving The IDE Settings](#retriving-the-ide-settings)
+        - [Code Example](#code-example)
 - [The Three Cfg-Modes](#the-three-cfg-modes)
     - [Source-Cfg Mode](#source-cfg-mode)
     - [File-Cfg Mode](#file-cfg-mode)
@@ -30,13 +32,81 @@ There are four options available, with three different ways to handle how compil
 - __The end of the Source file__ — settings are saved as a comments block at the end of each source file. 
 - __The file &lt;filename&gt;.pb.cfg__ — for each source file, a corresponding `<filename>.pb.cfg` file is created. The file is a PureBASIC preference file.
 - __A common file project.cfg for every directory__ — a single `project.cfg` preference file is created within a folder, the settings of each source file are grouped in a Preference Group named as the source file.
-- __Dont' save anything__
+- __Don't save anything__
 
 For the sake of brevity, in these pages we'll refer to them as "_cfg-modes_" (configuration modes):
 
 - _source-cfg_ mode
 - _file-cfg_ mode
 - _folder-cfg_ mode
+
+## Retriving The IDE Settings
+
+The cgf-mode settings are saved in the PureBASIC IDE preferences file ("`PureBasic.prefs`"), under the "`SaveSettingsMode`" key ("`[Global]`" group/section):
+
+``` INI
+;  PureBasic IDE Preference File
+; 
+; 
+[Global]
+SaveSettingsMode = 2
+```
+
+The possible values for the "`SaveSettingsMode`" key are in the range 0-2, mirroring the order of the dropdown's options:
+
+|                      CFG-MODE                     | VAL |
+|---------------------------------------------------|-----|
+| __The end of the Source file__                    | `0` |
+| __The file &lt;filename&gt;.pb.cfg__              | `1` |
+| __A common file project.cfg for every directory__ | `2` |
+| __Don't save anything__                           | `3` |
+
+The user configuration for "__Editor » Save Settings to:__" can be easily retrived using the [Prefernce] library. From within a tool invoked from the IDE, the full path to the PureBASIC preferences file (on the user's machine) can be accessed by reading the environment variable `PB_TOOL_Preferences`.
+
+### Code Example
+
+Here is an example on how an external tool can retrive the settings (must be compiled to binary and launched as an external tool from the IDE, otherwise the `PB_TOOL_Preferences` env var won't be available):
+
+``` PureBasic
+; PureBASIC 5.61 | by Tristano Ajmone | Public Domain
+; ==============================================================================
+;                  Read IDE Preferences for "SaveSettingsMode"                  
+; ==============================================================================
+; Example: get the user's PB IDE settings for "Editor -> Save Settings to:" from
+; a custom external tool (must be launched from the IDE as tool).
+
+Enumeration
+  ; Possible values for "SaveSettingsMode" key in "PureBasic.prefs":
+  #CFG_SOURCE ; = 0 | The end of the Source file 
+  #CFG_FILE   ; = 1 | The file "<filename>.pb.cfg"
+  #CFG_FOLDER ; = 2 | A common file "project.cfg" for every directory
+  #CFG_NONE   ; = 3 | Don't save anything
+EndEnumeration
+#CFG_NOT_FOUND = -1 ; In case the Key is not found (shouldn't happen)
+
+; PB_TOOL_Preferences (env var): Full path and filename of the IDE's Preference file
+If OpenPreferences(GetEnvironmentVariable("PB_TOOL_Preferences"))
+  PreferenceGroup("Global")
+  Select ReadPreferenceInteger("SaveSettingsMode", #CFG_NOT_FOUND)
+    Case #CFG_NOT_FOUND
+      MessageRequester("WARNING", "Setting not found.")
+      End
+    Case #CFG_SOURCE
+      Result$ = "The end of the Source file"
+    Case #CFG_FILE
+      Result$ = "The file <filename>.pb.cfg"
+    Case #CFG_FOLDER
+      Result$ = "A common file project.cfg For every directory"
+    Case #CFG_NONE
+      Result$ = "Don't save anything"
+  EndSelect
+  ClosePreferences()
+Else
+  MessageRequester("ERROR!", "Unable to open the PB IDE preferences file.", #PB_MessageRequester_Error)
+  End
+EndIf
+MessageRequester("RESULT", "The IDE is configured to save source settings to:" + #CRLF$ + Result$)
+```
 
 # The Three Cfg-Modes
 
