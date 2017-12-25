@@ -16,6 +16,7 @@ This reference page documents how each of the PureBASIC IDE compiler settings fo
     - [3. Compiler Constants Options](#3-compiler-constants-options)
     - [4. Version Information Options](#4-version-information-options)
     - [5. Compiler Resources Options](#5-compiler-resources-options)
+- [Related Wiki Pages](#related-wiki-pages)
 - [External Links](#external-links)
 
 <!-- /MarkdownTOC -->
@@ -140,10 +141,9 @@ For the sake of clarity, here is a vertically-stretched composite screenshot of 
 
 ![PureBASIC IDE Version Information Options][IDE CompTab 4]
 
-For more information on how to compile these fields, see:
+For more information on using Version Information, see the dedicated Wiki page:
 
-- [MSDN Library: VERSIONINFO resource][MSDN VERSIONINFO]
-- [PBForum Thread #35310][PBF #35310] — user __@helpy__ shows how to capture the temporary "`PB_Resources.rc`" file created by PB IDE in `%TMP%` folder.
+- [Version Information]
 
 The settings of the above IDE screenshot translate to the following settings in the configuration file:
 
@@ -186,6 +186,11 @@ _... to be continued ..._
 _... to be continued ..._
 
 
+
+# Related Wiki Pages
+
+- [Version Information]
+
 # External Links
 
 [PureBASIC Documentation:]
@@ -199,8 +204,6 @@ _... to be continued ..._
 
 [Compiling your programs]: http://www.purebasic.com/documentation/reference/ide_compiler.html
 
-[Source Settings Save Options]: ./Source-Settings-Save-Options "Wiki Page: Source Settings Save Options"
-
 [IDE Comp]: ./IDE561_CompilerOptions.png "PureBASIC IDE v5.61: Compiler Options for non-Project File"
 [IDE CompProj]: ./IDE561_CompilerOptionsProj.png "PureBASIC IDE v5.61: Compiler Options for Project File"
 
@@ -212,4 +215,5 @@ _... to be continued ..._
 
 [MSDN VERSIONINFO]: https://msdn.microsoft.com/en-us/library/windows/desktop/aa381058(v=vs.85).aspx "MSDN Library: VERSIONINFO resource"
 
-[PBF #35310]: http://www.purebasic.fr/english/viewtopic.php?p=353104#p353104 "PB Forum: How to add version info resource from commandline?"
+[Source Settings Save Options]: ./Source-Settings-Save-Options "Wiki Page: Source Settings Save Options"
+[Version Information]: ./Version-Information "Wiki Page: Version Information"
